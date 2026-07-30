@@ -1,0 +1,66 @@
+/* ============================================================
+   Trang /rubik — bổ sung cho chrome Main (.main-scope):
+   (1) lớp sao rải toàn trang, (2) heading gradient kiểu Feature2.
+   ============================================================ */
+
+/* ---------- Starfield ---------- */
+.rubik-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* dưới content (main z-10), trên nền .main-scope */
+  pointer-events: none;
+  overflow: hidden;
+}
+.rubik-star {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+  animation-name: rubik-star-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.rubik-star svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* trôi theo (--dx,--dy) rồi quay lại; opacity thấp ở 2 đầu để giấu điểm reset */
+@keyframes rubik-star-drift {
+  0% {
+    transform: translate(0, 0) scale(0.55);
+    opacity: 0.05;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.1);
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(0, 0) scale(0.55);
+    opacity: 0.05;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rubik-star {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+/* ---------- Text kiểu Feature2 (eyebrow gradient + title trắng→crimson) ---------- */
+/* .m-eyebrow đã có sẵn trong main-theme.css. Chỉ cần title gradient. */
+.rubik-title {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: normal;
+  background: linear-gradient(90deg, #fff 42%, var(--m-red));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

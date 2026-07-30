@@ -1,0 +1,206 @@
+/* ============================================================
+   Section "Featured Projects" — carousel full-width center-focus.
+   Tái dùng UI card của Pricing: card active to hơn + nổi lên + glow.
+   ============================================================ */
+
+/* ---------- Carousel (Embla) ---------- */
+.pcar {
+  position: relative;
+  z-index: 1;
+  margin-top: 48px;
+}
+.pcar__viewport {
+  overflow: hidden;
+  padding: 64px 0 40px; /* chừa chỗ cho card active scale-up + glow */
+}
+.pcar__container {
+  display: flex;
+  align-items: center;
+  touch-action: pan-y;
+}
+.pcar__slide {
+  flex: 0 0 460px;
+  min-width: 0;
+  padding: 0 16px;
+}
+/* card mặc định: thu nhỏ + mờ. Active: to + nổi + glow theo màu domain */
+.pcar__slide .pricing__card {
+  transform: scale(0.86);
+  opacity: 0.4;
+  transition:
+    transform 0.45s ease,
+    opacity 0.45s ease,
+    box-shadow 0.45s ease;
+}
+.pcar__slide.is-active .pricing__card {
+  transform: scale(1);
+  opacity: 1;
+  /* viền + glow ĐỎ cho mọi card (không theo màu domain) */
+  box-shadow:
+    0 0 0 1px rgba(255, 72, 109, 0.4),
+    0 24px 70px rgba(255, 72, 109, 0.22),
+    0 0 120px rgba(255, 72, 109, 0.14);
+}
+
+/* ---------- Mũi tên ---------- */
+.pcar__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--m-hairline);
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease;
+}
+.pcar__arrow:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.pcar__arrow--prev {
+  left: 20px;
+}
+.pcar__arrow--next {
+  right: 20px;
+}
+
+/* ---------- Dots ---------- */
+.pcar__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.pcar__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+.pcar__dot.is-active {
+  width: 24px;
+  background: var(--m-red);
+}
+
+/* ============================================================
+   CARD dự án (UI giữ gần nguyên từ pricing)
+   ============================================================ */
+.pricing__card {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(32px);
+}
+
+/* Head: domain (màu accent) + tên dự án */
+.pricing__head {
+  padding: 20px 24px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.pricing__domain {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(var(--p-accent));
+}
+.pricing__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+  min-height: 55px; /* giữ card đều nhau khi tên 1–2 dòng */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Content box: preview + nút Demo */
+.pricing__content {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow:
+    0 0 0 1px var(--m-bg),
+    inset 0 0 0 1px var(--m-hairline);
+}
+.pricing__preview {
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: rgba(255, 255, 255, 0.02);
+}
+.pricing__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pricing__cta {
+  width: 100%;
+  padding: 10px 20px;
+  font-size: 15px;
+  line-height: 24px;
+}
+.pricing__cta--wip {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Features (thay "Included") */
+.pricing__features {
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pricing__feat-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  text-align: center;
+}
+.pricing__feat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--m-text-dim);
+}
+.pricing__features .m-divider {
+  margin-top: -6px;
+}
+.pricing__check {
+  color: rgb(var(--p-accent));
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .pcar__slide {
+    flex: 0 0 86%;
+  }
+  .pcar__arrow {
+    display: none;
+  }
+}

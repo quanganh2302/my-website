@@ -1,0 +1,75 @@
+.footer {
+  position: relative;
+  z-index: 1; /* nằm trên lớp sao rải nền của /rubik (vô hại cho /main) */
+  border-top: 1px solid var(--m-hairline);
+  padding: 40px 0;
+  background-color: var(--m-bg-2);
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 64px;
+}
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+.footer__mark {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: linear-gradient(180deg, var(--m-red-500), var(--m-red-900));
+}
+.footer__tagline {
+  margin-top: 16px;
+  max-width: 280px;
+  color: var(--m-text-dim);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.footer__col-title { font-size: 14px; color: #fff; font-weight: 500; }
+.footer__links {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer__link {
+  color: var(--m-text-dim);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer__link:hover { color: #fff; }
+
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.footer__copy { color: var(--m-text-dim); font-size: 14px; }
+.footer__social { display: flex; gap: 10px; }
+.footer__social-btn {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 999px;
+  color: var(--m-red);
+  text-decoration: none;
+  box-shadow: rgba(255, 255, 255, 0.08) 0 1px 4px 1px inset, rgba(255, 255, 255, 0.2) 0 1px 0 0 inset;
+  transition: color 0.2s ease;
+}
+.footer__social-btn:hover { color: #fff; }
+
+@media (max-width: 860px) {
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 520px) {
+  .footer__grid { grid-template-columns: 1fr; }
+}

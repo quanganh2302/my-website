@@ -1,0 +1,162 @@
+.feature2__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 112px;
+  position: relative;
+  z-index: 1;
+}
+.feature2__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  /* accent theo từng hàng (đúng màu gốc Nexus) */
+  --f2-accent: 223, 29, 72; /* đỏ */
+}
+.feature2__row:nth-child(2) { --f2-accent: 255, 92, 0; }   /* cam */
+.feature2__row:nth-child(3) { --f2-accent: 20, 183, 166; } /* teal */
+.feature2__row--reverse .feature2__media { order: 2; }
+.feature2__row--reverse .feature2__text { order: 1; }
+
+.feature2__media { position: relative; }
+.feature2__glow {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  z-index: 0;
+  border-radius: 999px;
+  background: rgba(var(--f2-accent), 0.5);
+  filter: blur(80px);
+  pointer-events: none;
+}
+.feature2__text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feature2__title {
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.22;
+  font-weight: 500;
+  letter-spacing: normal;
+  background: linear-gradient(90deg, #fff 40%, rgb(var(--f2-accent)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* eyebrow đổi màu theo accent từng hàng (accent → trắng) */
+.feature2__text .m-eyebrow {
+  background: linear-gradient(90deg, rgb(var(--f2-accent)), #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Mockup chung ---------- */
+.f2__mock {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+  padding: 20px;
+  background-color: rgba(4, 1, 2, 0.64);
+  border: 1px solid var(--m-hairline);
+  box-shadow: 0 0 0 1px var(--m-hairline), 0 -1px 0 0 rgba(255, 255, 255, 0.1), 0 40px 80px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 240px;
+}
+/* Biến thể NỀN TRONG SUỐT — bỏ card, để glow phía sau lộ qua */
+.f2__mock--plain {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 8px 6px;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Thanh tổng kết bảng metrics (model vừa train xong) */
+.f2__metricbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--m-hairline);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.f2__metricbar svg { color: rgb(var(--f2-accent)); flex-shrink: 0; }
+.f2__metricbar b { color: #fff; font-weight: 600; }
+.f2__tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.f2__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 6px;
+  border-radius: 12px;
+  text-align: center;
+}
+.f2__tab-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.65);
+}
+.f2__tab-label { font-size: 14px; line-height: 20px; color: var(--m-text-dim); }
+
+.f2__input {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: linear-gradient(270deg, rgba(4, 1, 2, 0.64), rgba(4, 1, 2, 0.3), rgba(4, 1, 2, 0.64));
+  border: 1px solid var(--m-hairline);
+  backdrop-filter: blur(16px);
+}
+.f2__input-ph { font-size: 15px; color: rgba(255, 255, 255, 0.4); }
+.f2__input-btn {
+  display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 6px;
+  background: rgba(46, 42, 40, 0.4); color: #fff;
+}
+.f2__gen { padding: 7px 16px; font-size: 13px; }
+
+.f2__badge {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.f2__images { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.f2__img { width: 100%; height: 110px; border-radius: 10px; object-fit: cover; }
+
+.f2__table { display: flex; flex-direction: column; gap: 2px; }
+.f2__thead, .f2__trow {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 0.7fr 1fr;
+  gap: 8px;
+  padding: 8px 4px;
+}
+.f2__thead { color: #fff; font-size: 14px; font-weight: 500; border-bottom: 1px solid var(--m-hairline); }
+.f2__tcell { font-size: 13px; color: rgba(255, 255, 255, 0.55); }
+.f2__tcell--head { color: rgba(255, 255, 255, 0.75); }
+
+@media (max-width: 860px) {
+  .feature2__wrap { gap: 72px; }
+  .feature2__row { grid-template-columns: 1fr; gap: 28px; }
+  .feature2__row--reverse .feature2__media,
+  .feature2__row--reverse .feature2__text { order: 0; }
+}

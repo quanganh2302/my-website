@@ -1,0 +1,267 @@
+/* ---------- Nền vòm (arc) ---------- */
+/* Three domains: cao tối thiểu ~1 screen nhưng KHÔNG để trống đáy khi màn cao.
+   dùng min(): dome ~818px, không ép full 100vh gây khoảng đen thừa. */
+.feature1 { padding-top: 96px; min-height: min(100vh, 820px); }
+/* bg width RESPONSIVE theo breakpoint gốc: ≥1280 = 1440px, 810-1280 = 768px.
+   Mask dùng % nên đổi width là đổi tỉ lệ vòm (768 → vòm cao hẹp). */
+.feature1__bg {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1440px;
+  height: 774px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+@media (min-width: 810px) and (max-width: 1279.98px) {
+  .feature1__bg { width: 768px; }
+}
+@media (max-width: 809.98px) {
+  .feature1__bg { width: 100%; }
+}
+/* Glow đỏ crimson căn giữa-đỉnh.
+   Gốc SCALE glow theo viewport (439×200 @1280 → 878×400 @1920) nên dải đỏ nở
+   rộng ở màn to. Tái hiện bằng clamp: khớp 440×200 @1280, 880×400 @1920. */
+.feature1__glow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: clamp(440px, calc(68.75vw - 440px), 880px);
+  height: clamp(200px, calc(31.25vw - 200px), 400px);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  /* đúng gốc: #df1d48 alpha .478, opacity 1 (KHÔNG hạ .5 như trước) */
+  background: rgba(223, 29, 72, 0.478);
+  filter: blur(100px);
+  opacity: 1;
+}
+/* Wave fill toàn bg (object-fit cover) → scale theo width bg (1440/768) */
+.feature1__wave {
+  position: absolute;
+  /* đúng gốc .framer-1rxrrco: top -160, height 794 → dải chấm sáng lên đúng chỗ */
+  top: -160px;
+  left: 0;
+  right: 0;
+  height: 794px;
+  object-fit: cover;
+  object-position: center;
+  /* lưới chấm đỏ #F23F5D — NGUỒN đỏ chính; đúng gốc opacity 0.75 */
+  opacity: 0.75;
+}
+/* Đường ngang sáng ở đỉnh ("Lines" của mẫu) — 2 lớp chồng:
+   line--1: blur(1px) = quầng mềm; line--2: sắc nét. width scale theo viewport. */
+.feature1__line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(480px, calc(75vw - 480px), 960px);
+  height: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 72, 109, 0) 0%,
+    rgb(255, 72, 109) 50%,
+    rgba(255, 72, 109, 0) 100%
+  );
+  pointer-events: none;
+}
+/* line--1 = .framer-1adnu4w: blur 1px, gradient 50% */
+.feature1__line--1 {
+  filter: blur(1px);
+}
+/* line--2 = .framer-12pzp6m: sắc nét (không blur), gradient 49.6875% */
+.feature1__line--2 {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 72, 109, 0) 0%,
+    rgb(255, 72, 109) 49.6875%,
+    rgba(255, 72, 109, 0) 100%
+  );
+}
+.feature1__mask {
+  position: absolute;
+  inset: 0;
+  /* đúng gốc — glow responsive lo phần độ rộng dải đỏ, mask giữ nguyên như Framer */
+  background: radial-gradient(
+    38.4% 50% at 50% -3.6%,
+    rgba(4, 1, 2, 0) 0%,
+    rgb(4, 1, 2) 100%
+  );
+}
+/* ---- Khối VÒM (đúng cơ chế Nexus gốc) ----
+   dome     = wrapper định vị
+   domeGlow = quầng đỏ blur hình vòm PHÍA SAU → tràn ra 2 mép = glow crimson bên hông
+   archwrap = gradient hồng-đỏ đặc = VIỀN CUNG SÁNG (padding 1px lộ mép trên)
+   arch     = vòm đen bên trong; archFade = phủ gradient làm mờ đáy về đen */
+.feature1__dome {
+  position: relative;
+  width: 100%;
+  margin-top: 96px;
+}
+/* Glow viền vòm — ĐÚNG gốc .framer-13sqirx: dome crimson blur 32 phía sau vòm
+   đen, làm viền vòng tròn phát sáng. width 100%, height 678, overflow hidden. */
+.feature1__domeGlow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  z-index: 0;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(223, 29, 72, 0.48) 0%,
+    rgba(223, 29, 72, 0) 85.5457%
+  );
+  filter: blur(32px);
+  opacity: 1;
+  pointer-events: none;
+}
+.feature1__archwrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 2px 2px 0;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  /* viền cung: sáng nhất ở đỉnh (hồng đỏ), mờ dần xuống 2 bên */
+  background: linear-gradient(
+    180deg,
+    rgb(255, 72, 109) 0%,
+    rgba(255, 72, 109, 0) 100%
+  );
+}
+.feature1__arch {
+  position: relative;
+  background: var(--m-bg);
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  padding: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* fade đáy vòm về đen (như .framer-1dzc24p gốc) */
+.feature1__archFade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 1, 2, 0) 49.5%,
+    rgb(4, 1, 2) 100%
+  );
+  pointer-events: none;
+}
+
+/* Sparkle sao — TRÔI liên tục (có hướng) + xoay + nhấp nháy, mỗi sao 1 nhịp */
+.feature1__star {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+  animation: f1-star-drift 9s ease-in-out infinite;
+}
+.feature1__star svg { width: 100%; height: 100%; display: block; }
+.feature1__star--1 {
+  width: 24px; height: 24px; top: 102px; left: 16%;
+  animation-duration: 10s;
+}
+.feature1__star--2 {
+  width: 20px; height: 20px; top: 102px; left: 85%;
+  animation-duration: 8s; animation-delay: -3s; animation-direction: alternate-reverse;
+}
+.feature1__star--3 {
+  width: 12px; height: 12px; top: 255px; left: 6%;
+  animation-duration: 12s; animation-delay: -6s;
+}
+/* trôi theo quỹ đạo mềm + xoay nhẹ + twinkle độ sáng/kích thước */
+@keyframes f1-star-drift {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1);        opacity: 0.65; }
+  25%  { transform: translate(10px, -16px) rotate(9deg) scale(1.15);  opacity: 1; }
+  50%  { transform: translate(-6px, -6px) rotate(-7deg) scale(0.92); opacity: 0.75; }
+  75%  { transform: translate(-12px, 10px) rotate(5deg) scale(1.08); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1);        opacity: 0.65; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature1__star { animation: none; }
+}
+
+/* Sao nhỏ li ti rải trong vòm (như canvas particle của Nexus) */
+.feature1__dust {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.feature1__dust-star {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+  /* trôi theo (--dx,--dy) rồi quay lại; opacity thấp ở 2 đầu để giấu điểm reset */
+  animation: f1-dust-drift 5s ease-in-out infinite;
+}
+.feature1__dust-star svg { width: 100%; height: 100%; display: block; }
+@keyframes f1-dust-drift {
+  0%   { transform: translate(0, 0) scale(0.55);                       opacity: 0.05; }
+  20%  { opacity: 1; }
+  50%  { transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.1); opacity: 0.9; }
+  80%  { opacity: 1; }
+  100% { transform: translate(0, 0) scale(0.55);                       opacity: 0.05; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature1__dust-star { animation: none; opacity: 0.5; }
+}
+
+/* header nằm trong arch box; khoảng cách header→cards như gốc (96px) */
+.feature1 .m-section-head {
+  position: relative;
+  z-index: 1;
+  padding-top: 0;
+  margin-bottom: 96px;
+}
+
+.feature1__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 64px;
+  position: relative;
+  z-index: 1;
+}
+.feature1__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  text-align: left; /* icon + heading + mô tả căn TRÁI như reference */
+}
+.feature1__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.75);
+  background: linear-gradient(180deg, var(--m-surface-2), var(--m-bg));
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.02);
+}
+.feature1__title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.feature1__desc {
+  color: var(--m-text-dim);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .feature1__arch { padding: 72px 24px; }
+  .feature1__grid { grid-template-columns: 1fr; gap: 32px; }
+  .feature1 .m-section-head { margin-bottom: 56px; }
+}

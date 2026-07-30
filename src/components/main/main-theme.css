@@ -1,0 +1,414 @@
+/* ============================================================
+   MAIN THEME — nền tảng dùng chung cho toàn bộ landing "Main"
+   (phong cách Nexus AI, crimson trên nền tối).
+
+   Chứa: design tokens + primitive tái dùng (container, nút, glow,
+   heading, badge, divider). MỌI section import file này 1 lần qua
+   <div className="main-scope"> ở Main.jsx và chỉ cần viết layout
+   riêng trong file CSS co-located của section đó.
+
+   Đổi màu/nền/nút ở ĐÂY là đổi cho cả trang.
+   Toàn bộ nằm trong .main-scope để không rò sang portfolio gốc.
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
+.main-scope {
+  /* --- Nền --- */
+  --m-bg: #040102;
+  --m-bg-2: #0c090a;
+  --m-surface: #141013;
+  --m-surface-2: #2f292b;
+  --m-border: rgba(255, 255, 255, 0.08);
+  --m-border-strong: rgba(255, 255, 255, 0.14);
+  --m-hairline: rgba(255, 255, 255, 0.06); /* viền mảnh cho nav/divider */
+
+  /* --- Chữ --- */
+  --m-text: #ffffff;
+  --m-text-dim: rgba(255, 255, 255, 0.55);
+  --m-text-muted: #9c8d92;
+
+  /* --- Thang crimson (gốc Nexus) --- */
+  --m-red-900: #bc123c;
+  --m-red-700: #df1d48;
+  --m-red-500: #f23f5d;
+  --m-red: #ff486d; /* glow chính */
+  --m-red-300: #f97084;
+  --m-red-200: #fca4ae;
+
+  --m-radius: 14px;
+
+  background: var(--m-bg);
+  color: var(--m-text);
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Cầu nối token cũ → crimson ----------
+   Nội dung tái dùng (RubikSolver + markup trang /rubik) xài utility Tailwind
+   gắn với token cũ (--primary, --background, --border...). Map chúng sang hệ
+   crimson NGAY trong .main-scope để chúng tự lên đúng tông, khỏi sửa markup.
+   Đây là biến HSL "H S% L%" (không bọc hsl()) để tiện xài alpha kiểu /40. */
+.main-scope {
+  --background: 340 55% 1%; /* ~ #040102 */
+  --foreground: 0 0% 100%;
+  --primary: 348 100% 64%; /* ~ #ff486d */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 330 12% 8%; /* ~ --m-surface */
+  --secondary-foreground: 0 0% 100%;
+  --muted-foreground: 340 6% 62%;
+  --border: 340 10% 20%;
+
+  /* Tailwind v4 @theme đã resolve --color-* = hsl(var(--*)) sẵn ở :root,
+     nên chỉ đổi --* ở trên là chưa đủ. Re-wrap lại trong scope để chúng
+     tính lại theo token crimson vừa map ở trên. */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+}
+
+/* ---------- Container chuẩn ---------- */
+.m-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- Glow đỏ trên đỉnh + lưới chấm (như hero Nexus) ---------- */
+.m-glow-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 900px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      80% 62% at 50% -8%,
+      rgba(255, 72, 109, 0.34) 0%,
+      rgba(255, 72, 109, 0) 62%
+    ),
+    radial-gradient(
+      48% 46% at 50% -4%,
+      rgba(223, 29, 72, 0.4) 0%,
+      rgba(223, 29, 72, 0) 60%
+    ),
+    radial-gradient(
+      120% 80% at 50% -20%,
+      rgba(120, 8, 30, 0.28) 0%,
+      rgba(4, 1, 2, 0) 55%
+    );
+}
+.m-dotgrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  -webkit-mask: radial-gradient(80% 62% at 50% 0%, #000 0%, transparent 72%);
+  mask: radial-gradient(80% 62% at 50% 0%, #000 0%, transparent 72%);
+}
+
+/* ---------- Typography ---------- */
+/* Typography khớp đúng preset Framer:
+   H1 56/64 · H2 48/56 · H3 36/44 · H4 24/32 — tất cả weight 500, letter-spacing normal */
+.m-h1 {
+  font-size: clamp(36px, 4.6vw, 56px);
+  line-height: 1.14;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--m-text);
+}
+.m-h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.16;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--m-text);
+}
+.m-gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--m-red-200) 0%,
+    var(--m-red) 45%,
+    var(--m-red-700) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.m-lead {
+  color: var(--m-text-dim);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+/* ---------- Badge pill ---------- */
+.m-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--m-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--m-border);
+  backdrop-filter: blur(6px);
+}
+.m-pill svg {
+  color: var(--m-red);
+}
+
+/* ---------- Divider phát sáng ---------- */
+.m-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 72, 109, 0.5),
+    transparent
+  );
+}
+
+/* ============================================================
+   BUTTONS — dùng chung cho navbar, hero, CTA...
+   Ghost:   <a class="m-btn m-btn--ghost">Label</a>
+   Primary: <a class="m-btn m-btn--primary">
+              <span class="m-btn__fill"></span>
+              <span class="m-btn__glow"></span>
+              <span class="m-btn__stroke"></span>
+              <span class="m-btn__label">Label</span>
+            </a>
+   ============================================================ */
+.m-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Ghost (giống "Sign in") */
+.m-btn--ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0);
+}
+.m-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Primary pill tối nhiều lớp (giống "Remix Template") */
+.m-btn--primary {
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  border: none;
+  background: transparent; /* để dùng được cho cả <button> (fill che phía sau) */
+}
+.m-btn--primary:hover {
+  transform: translateY(-1px);
+}
+
+.m-btn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    207deg,
+    rgb(47, 41, 43) -70.344%,
+    rgb(4, 1, 2) 100%
+  );
+}
+/* Đốm sáng CHẠY QUANH VIỀN (border beam) — conic-gradient xoay, mask thành ring 1px.
+   Chỉ 1 vệt sáng trượt trên viền, KHÔNG phải cục glow trong lòng button. */
+@property --mbtn-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.m-btn__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* nằm trên viền tĩnh (__stroke) */
+  border-radius: 999px;
+  padding: 1px; /* độ dày viền = ring */
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--mbtn-angle),
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(255, 255, 255, 0) 285deg,
+    rgba(255, 255, 255, 0.95) 342deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: m-btn-beam 3s linear infinite;
+}
+@keyframes m-btn-beam {
+  to {
+    --mbtn-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-btn__glow {
+    animation: none;
+  }
+}
+.m-btn__stroke {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 999px;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    225deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.05) 61.11%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.m-btn__label {
+  position: relative;
+  z-index: 3;
+}
+
+/* Biến thể "sáng" crimson — để dành cho CTA chính ở hero nếu cần */
+.m-btn--accent {
+  color: #fff;
+  background: linear-gradient(180deg, var(--m-red-500), var(--m-red-900));
+  box-shadow: 0 8px 30px rgba(255, 72, 109, 0.28);
+}
+.m-btn--accent:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 40px rgba(255, 72, 109, 0.42);
+}
+
+/* Nút "outline tối" (giống Get Started ở hero) — pill nền tối + viền sáng */
+.m-btn--outline {
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  border: none;
+  padding: 11px 22px;
+  font-size: 15px;
+}
+
+/* ============================================================
+   SECTION SCAFFOLD + EYEBROW + CARD — dùng cho mọi section landing
+   ============================================================ */
+/* Framer: mỗi section chỉ pad TRÊN 96px, không pad dưới → khoảng cách giữa
+   2 section = 96px. Section nào cần thở dưới (border/nền) tự thêm padding-bottom. */
+.m-section {
+  position: relative;
+  padding: 96px 0 96px;
+  overflow: hidden;
+}
+.m-section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 56px;
+  position: relative;
+  z-index: 1;
+}
+.m-section-head .m-lead {
+  max-width: 560px;
+}
+
+/* Eyebrow pill có icon (giống "How it works", "Simple Pricing"...) */
+.m-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow:
+    rgba(255, 255, 255, 0.08) 0 1px 4px 1px inset,
+    rgba(255, 255, 255, 0.2) 0 1px 0 0 inset;
+}
+.m-eyebrow-pill svg {
+  width: 16px;
+  height: 16px;
+  color: #fff;
+}
+
+/* Eyebrow chữ gradient (giống các eyebrow ở feature 2) */
+.m-eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--m-red-700), #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card surface chuẩn (nền kính mờ + viền + top highlight) */
+.m-surface {
+  position: relative;
+  background-color: rgba(4, 1, 2, 0.64);
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px var(--m-hairline),
+    0 -1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Glow crimson lớn phía sau section (giống các section feature) */
+.m-section-glow {
+  position: absolute;
+  left: 50%;
+  top: -10%;
+  width: min(1100px, 120vw);
+  height: 600px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(223, 29, 72, 0.18) 0%,
+    rgba(223, 29, 72, 0) 70%
+  );
+}

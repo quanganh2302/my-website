@@ -1,0 +1,266 @@
+/* ============================================================
+   Nexus Lab — crimson theme, SCOPED under .nexus-scope
+   Palette trích trực tiếp từ nexusai.framer.website (mã màu gốc).
+   Mọi thứ nằm trong .nexus-scope để KHÔNG rò sang phần còn lại
+   của portfolio (vốn dùng palette tan/peach).
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
+.nexus-scope {
+  /* --- Nền --- */
+  --nx-bg: #040102;
+  --nx-bg-2: #0c090a;
+  --nx-surface: #141013;
+  --nx-surface-2: #2f292b;
+  --nx-border: rgba(255, 255, 255, 0.08);
+  --nx-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* --- Chữ --- */
+  --nx-text: #ffffff;
+  --nx-text-dim: rgba(255, 255, 255, 0.55);
+  --nx-text-muted: #9c8d92;
+
+  /* --- Thang crimson (gốc Nexus) --- */
+  --nx-red-900: #bc123c;
+  --nx-red-700: #df1d48;
+  --nx-red-500: #f23f5d;
+  --nx-red: #ff486d; /* màu glow chính */
+  --nx-red-300: #f97084;
+  --nx-red-200: #fca4ae;
+  --nx-teal: #2dd3be;
+
+  --nx-radius: 14px;
+
+  background: var(--nx-bg);
+  color: var(--nx-text);
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Glow đỏ trên đỉnh (như hero Nexus) ---------- */
+.nx-glow-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 900px;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 62% at 50% -8%, rgba(255, 72, 109, 0.34) 0%, rgba(255, 72, 109, 0) 62%),
+    radial-gradient(48% 46% at 50% -4%, rgba(223, 29, 72, 0.40) 0%, rgba(223, 29, 72, 0) 60%),
+    radial-gradient(120% 80% at 50% -20%, rgba(120, 8, 30, 0.28) 0%, rgba(4, 1, 2, 0) 55%);
+  z-index: 0;
+}
+/* lưới chấm mờ chồng lên glow — rộng & rõ hơn để giống texture Nexus */
+.nx-dotgrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask: radial-gradient(80% 62% at 50% 0%, #000 0%, transparent 72%);
+  mask: radial-gradient(80% 62% at 50% 0%, #000 0%, transparent 72%);
+  z-index: 0;
+}
+
+/* ---------- Badge pill ---------- */
+.nx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nx-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--nx-border);
+  backdrop-filter: blur(6px);
+}
+.nx-pill svg { color: var(--nx-red); }
+
+/* ---------- Typography ---------- */
+.nx-h1 {
+  font-size: clamp(46px, 7vw, 78px);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--nx-text);
+}
+.nx-h2 {
+  font-size: clamp(32px, 4.5vw, 52px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.nx-gradient {
+  background: linear-gradient(100deg, var(--nx-red-200) 0%, var(--nx-red) 45%, var(--nx-red-700) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nx-eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, var(--nx-red-200), var(--nx-red));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nx-lead {
+  color: var(--nx-text-dim);
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.6;
+}
+
+/* ---------- Buttons ---------- */
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.nx-btn-primary {
+  color: #fff;
+  background: linear-gradient(180deg, var(--nx-red-500), var(--nx-red-900));
+  box-shadow: 0 8px 30px rgba(255, 72, 109, 0.28);
+}
+.nx-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 40px rgba(255, 72, 109, 0.42); }
+.nx-btn-ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--nx-border);
+}
+.nx-btn-ghost:hover { background: rgba(255, 255, 255, 0.07); }
+
+/* Nút "Get Started" của Nexus: pill TỐI, kín đáo (không chói).
+   Dùng cho CTA chính ở hero. */
+.nx-btn-dark {
+  color: #fff;
+  background: #17131500;
+  background: linear-gradient(180deg, rgba(38, 32, 34, 0.9), rgba(18, 14, 16, 0.9));
+  border: 1px solid var(--nx-border-strong);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.nx-btn-dark:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 72, 109, 0.5);
+  box-shadow: 0 8px 30px rgba(255, 72, 109, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Card / surface ---------- */
+.nx-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius);
+}
+.nx-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--nx-surface-2);
+  color: #fff;
+}
+
+/* ---------- Arc phát sáng (section About / "How it works") ---------- */
+.nx-arc-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.nx-arc {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(1200px, 120vw);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -46%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 72, 109, 0.35);
+  background:
+    radial-gradient(closest-side, rgba(4, 1, 2, 0) 78%, rgba(255, 72, 109, 0.10) 92%, rgba(4, 1, 2, 0) 100%);
+  box-shadow: 0 -12px 120px rgba(255, 72, 109, 0.18);
+  pointer-events: none;
+  z-index: 0;
+}
+.nx-arc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 82%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 72%, #000 82%, transparent 100%);
+}
+/* sparkle nhỏ rải quanh arc */
+.nx-spark { position: absolute; color: var(--nx-red-200); opacity: 0.8; pointer-events: none; z-index: 1; }
+
+/* ---------- Mockup "dev dashboard" ở Hero ---------- */
+.nx-mockup {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--nx-border-strong);
+  background: linear-gradient(180deg, #0e0b0d, #070405);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+.nx-mockup-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--nx-surface-2); }
+.nx-mock-panel {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--nx-border);
+  border-radius: 12px;
+}
+.nx-progress { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.nx-progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--nx-red), var(--nx-red-700)); }
+.nx-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+/* ---------- Marquee (dùng sau cho badges/reviews) ---------- */
+.nx-marquee-mask {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.nx-marquee-track { display: flex; width: max-content; gap: 56px; animation: nx-marquee 32s linear infinite; }
+.nx-marquee-track.reverse { animation-direction: reverse; }
+.nx-marquee-mask:hover .nx-marquee-track { animation-play-state: paused; }
+@keyframes nx-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Divider glow ---------- */
+.nx-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 72, 109, 0.5), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-marquee-track { animation: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .nx-nav-links { display: none !important; }
+  .nx-about-cols { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .nx-feature-row { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .nx-feature-row > * { order: 0 !important; }
+  .nx-grid { grid-template-columns: 1fr 1fr !important; }
+  .nx-mock-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 620px) {
+  .nx-grid { grid-template-columns: 1fr !important; }
+}

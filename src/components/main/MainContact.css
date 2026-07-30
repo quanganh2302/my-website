@@ -1,0 +1,117 @@
+/* Contact — header canh giữa (m-section-head) + body 2 cột. Giữ nền đỏ section. */
+.contact__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 48px;
+}
+
+/* Thông tin liên hệ (cột trái) */
+.contact__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 8px;
+}
+.contact__info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.contact__info-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(255, 72, 109, 0.1);
+  color: var(--m-red);
+}
+.contact__info-text {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.contact__info-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+}
+.contact__info-value {
+  font-size: 15px;
+  color: var(--m-text-dim);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a.contact__info-value:hover {
+  color: var(--m-red);
+}
+/* Form */
+.contact__form-wrap {
+  width: 588px;
+  flex-shrink: 0;
+}
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid var(--m-hairline);
+  background-color: rgba(4, 1, 2, 0.5);
+}
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contact__field > span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+.contact__field input,
+.contact__field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--m-hairline);
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.contact__field input::placeholder,
+.contact__field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+.contact__field input:focus,
+.contact__field textarea:focus {
+  border-color: rgba(255, 72, 109, 0.5);
+}
+.contact__field textarea {
+  resize: none;
+}
+.contact__submit {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .contact__body {
+    flex-direction: column;
+    gap: 32px;
+  }
+  .contact__form-wrap {
+    width: 100%;
+  }
+}

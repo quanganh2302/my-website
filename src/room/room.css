@@ -1,0 +1,243 @@
+/* ---------------------------------------------------------------------------
+   room/room.css — style tự chứa cho trang /room (loading, toggle, overlay,
+   modal). Mọi thứ scope dưới .room-experience để không rò rỉ ra phần còn lại
+   của app (vốn dùng Tailwind). Palette lấy theo bản gốc Sooah's Room.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Motley Forces";
+  src: url("/fonts/MotleyForces-Regular.woff2") format("woff2"),
+    url("/fonts/MotleyForces-Regular.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shifty Notes";
+  src: url("/fonts/ShiftyNotes-Regular.woff2") format("woff2"),
+    url("/fonts/ShiftyNotes-Regular.woff") format("woff");
+  font-display: swap;
+}
+
+.room-experience {
+  --rp-dark-purple: #6c3f7c;
+  --rp-purple: #6e5e9c;
+  --rp-purple-200: #cdb3d6;
+  --rp-pink: #eedfe4;
+  --rp-light-purple: #ead7ef;
+  --rp-text: #020202;
+  --rp-header: #6c3f7c;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Shifty Notes", system-ui, sans-serif;
+}
+
+.room-experience.is-night {
+  --rp-dark-purple: #ddd6d6;
+  --rp-purple: #2a0f4e;
+  --rp-purple-200: #62416d;
+  --rp-pink: #8b4e62;
+  --rp-light-purple: #401d49;
+  --rp-text: #e6dede;
+  --rp-header: #e6dede;
+}
+
+.room-canvas-mount {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* -------------------- Loading screen -------------------- */
+.room-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--rp-light-purple);
+  transition: opacity 0.4s ease;
+}
+.room-loading.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.room-loading-button {
+  font-family: "Motley Forces", sans-serif;
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  padding: 18px 46px;
+  border-radius: 9999px;
+  border: 8px solid var(--rp-purple);
+  background: var(--rp-light-purple);
+  color: var(--rp-purple);
+  cursor: default;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease, color 0.3s ease, border 0.3s ease;
+}
+.room-loading-button.is-ready {
+  cursor: pointer;
+  border: 8px solid #2a0f4e;
+  background: #401d49;
+  color: #e6dede;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.room-loading-button.is-ready:hover {
+  transform: scale(1.12);
+}
+
+.room-nosound-button {
+  background: none;
+  border: none;
+  color: var(--rp-purple);
+  font-family: "Shifty Notes", sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: underline;
+  min-height: 1.4rem;
+}
+
+.room-instructions {
+  color: var(--rp-purple);
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 0 16px;
+}
+
+/* -------------------- Toggle buttons -------------------- */
+.room-toggles {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 30;
+  display: flex;
+  gap: 12px;
+}
+.room-toggle-button {
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  border: 4px solid var(--rp-purple);
+  background: var(--rp-light-purple);
+  color: var(--rp-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 10px;
+  transition: transform 0.2s ease;
+}
+.room-toggle-button:hover {
+  transform: scale(1.08);
+}
+.room-toggle-button svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+}
+
+/* -------------------- Overlay + Modal -------------------- */
+.room-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(20, 8, 30, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.room-modal {
+  position: fixed;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(760px, 92vw);
+  max-height: 86vh;
+  background: var(--rp-light-purple);
+  border: 8px solid var(--rp-purple);
+  border-radius: 28px;
+  padding: 28px 28px 34px;
+  overflow-y: auto;
+  color: var(--rp-text);
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 40px;
+}
+
+.room-modal-title {
+  font-family: "Motley Forces", sans-serif;
+  color: var(--rp-header);
+  text-align: center;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin-bottom: 18px;
+}
+.room-modal h2 {
+  font-family: "Motley Forces", sans-serif;
+  color: var(--rp-header);
+  font-size: 1.25rem;
+  margin: 14px 0 6px;
+}
+.room-modal p,
+.room-modal li {
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+.room-modal .rp-skills {
+  font-size: 0.85rem;
+  color: var(--rp-purple);
+}
+.room-modal ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.room-modal-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 6px solid var(--rp-purple);
+  margin-bottom: 12px;
+}
+.room-project {
+  margin-bottom: 22px;
+}
+
+.room-modal-exit {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  color: var(--rp-purple);
+  cursor: pointer;
+}
+.room-modal-exit svg {
+  width: 100%;
+  height: 100%;
+}
+
+.room-contact-links {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.room-contact-links a {
+  width: 56px;
+  height: 56px;
+  color: var(--rp-purple);
+  transition: transform 0.2s ease;
+}
+.room-contact-links a:hover {
+  transform: scale(1.15);
+}
+.room-contact-links svg {
+  width: 100%;
+  height: 100%;
+}
