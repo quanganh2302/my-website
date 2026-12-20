@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+  "rewrites": [
+    { "source": "/trader", "destination": "https://lucas-trader.vercel.app/trader" },
+    { "source": "/trader/:path*", "destination": "https://lucas-trader.vercel.app/trader/:path*" },
+    { "source": "/(.*)", "destination": "/" }
+  ]
 }
