@@ -186,6 +186,7 @@
   align-items: center;
   gap: 8px;
   font-size: 14px;
+  text-align: left;
   color: var(--m-text-dim);
 }
 .pricing__features .m-divider {

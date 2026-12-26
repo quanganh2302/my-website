@@ -13,8 +13,52 @@ const DOMAIN = {
   vision: { label: "Computer Vision", labelVi: "Thị giác máy tính", accent: "20, 183, 166" },
 };
 
-/* 10 dự án — demo:null nghĩa là chưa gắn link (bổ sung sau) */
+/* Demo cần đăng nhập → dẫn tới trang dự án KAT, nơi có sẵn tài khoản dùng thử */
+const KAT_PROJECTS = {
+  en: "https://www.kat-solutions.net/en/projects#products",
+  vi: "https://www.kat-solutions.net/vi/projects#products",
+};
+
+/* 12 dự án, mới nhất trước — demo:null nghĩa là chưa gắn link (bổ sung sau) */
 const projects = [
+  {
+    domain: "web",
+    name: "ASA — ERP for Service Firms",
+    nameVi: "ASA — ERP cho công ty dịch vụ",
+    image: "/projects/asa.webp",
+    demo: KAT_PROJECTS.en,
+    demoVi: KAT_PROJECTS.vi,
+    features: ["Convert quotes into jobs", "Receivables & profit per job", "Timesheets & payroll", "Role-based permissions"],
+    featuresVi: ["Tạo công việc từ báo giá", "Công nợ & lãi lỗ từng việc", "Ghi giờ làm & tính lương", "Phân quyền theo vai trò"],
+  },
+  {
+    domain: "web",
+    name: "Teaching Center Manager",
+    nameVi: "Quản lý trung tâm dạy học",
+    image: "/projects/teaching-center.webp",
+    demo: KAT_PROJECTS.en,
+    demoVi: KAT_PROJECTS.vi,
+    features: ["Multiple centers on one platform", "Scheduling & attendance", "Tuition & pay based on attendance", "AI chatbot for how-to questions"],
+    featuresVi: ["Nhiều trung tâm trên một nền tảng", "Xếp lịch & điểm danh", "Tính học phí & lương theo điểm danh", "Chatbot AI hướng dẫn sử dụng"],
+  },
+  {
+    domain: "web",
+    name: "Wonders — Online Shoe Store",
+    nameVi: "Wonders — Website bán giày",
+    image: "/projects/wonders.webp",
+    demo: "https://www.kat-solutions.net/demo/shoes",
+    features: ["Cart & checkout", "Order lookup without an account", "Coupons & promotions", "Product & order management"],
+    featuresVi: ["Giỏ hàng & đặt hàng", "Tra cứu đơn không cần tài khoản", "Mã giảm giá & khuyến mãi", "Quản lý sản phẩm & đơn hàng"],
+  },
+  {
+    domain: "vision",
+    name: "Rubik's Cube Scanner & Solver",
+    nameVi: "Quét & giải khối Rubik",
+    image: "/projects/rubik.webp",
+    demo: "/rubik",
+    features: ["Scan all 6 faces with a camera", "Sticker detection (OpenCV.js)", "Blindfold (M2/OP) & layer-by-layer", "3D solution playback"],
+    featuresVi: ["Quét 6 mặt bằng camera", "Nhận diện ô màu (OpenCV.js)", "Giải từng tầng hoặc bịt mắt (M2/OP)", "Xem từng bước giải trên mô hình 3D"],
+  },
   {
     domain: "factory",
     name: "Point Data Acquisition & Processing",
@@ -61,15 +105,6 @@ const projects = [
     featuresVi: ["Cảnh 3D tương tác", "Điều khiển model thời gian thực", "Kết xuất Three.js", "Tài nguyên từ Blender"],
   },
   {
-    domain: "web",
-    name: "Education Center Manager",
-    nameVi: "Quản lý trung tâm giáo dục",
-    image: "/projects/ClassManager.png",
-    demo: null,
-    features: ["Role-based access", "Real-time dashboard", "Student & revenue tracking", "Secure authentication"],
-    featuresVi: ["Phân quyền theo vai trò", "Dashboard thời gian thực", "Theo dõi học viên & doanh thu", "Xác thực bảo mật"],
-  },
-  {
     domain: "vision",
     name: "Repeat Point Measurement",
     nameVi: "Đo lặp điểm",
@@ -77,15 +112,6 @@ const projects = [
     demo: null,
     features: ["Object detection", "Repeatability measurement", "High-precision vision", "OpenCV pipeline"],
     featuresVi: ["Nhận diện vật thể", "Đo độ lặp lại", "Thị giác độ chính xác cao", "Pipeline OpenCV"],
-  },
-  {
-    domain: "web",
-    name: "E-commerce Platform",
-    nameVi: "Nền tảng thương mại điện tử",
-    image: "/projects/WondersShop.gif",
-    demo: null,
-    features: ["User authentication", "Product database", "Full-stack storefront", "Responsive UI"],
-    featuresVi: ["Xác thực người dùng", "Cơ sở dữ liệu sản phẩm", "Gian hàng full-stack", "Giao diện responsive"],
   },
   {
     domain: "web",
@@ -111,6 +137,7 @@ const ProjectCard = ({ p }) => {
   const { t, lang } = useLang();
   const d = DOMAIN[p.domain];
   const features = lang === "vi" ? p.featuresVi : p.features;
+  const demo = (lang === "vi" && p.demoVi) || p.demo;
   return (
     <div className="m-surface pricing__card" style={{ "--p-accent": d.accent }}>
       {/* Domain + tên dự án (thay plan name + giá) */}
@@ -124,9 +151,9 @@ const ProjectCard = ({ p }) => {
         <div className="pricing__preview">
           <img src={p.image} alt={p.name} loading="lazy" />
         </div>
-        {p.demo ? (
+        {demo ? (
           <a
-            href={p.demo}
+            href={demo}
             target="_blank"
             rel="noopener noreferrer"
             className="m-btn m-btn--accent pricing__cta"
